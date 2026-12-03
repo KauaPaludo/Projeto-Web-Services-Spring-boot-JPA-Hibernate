@@ -1,14 +1,18 @@
 package com.projetowebservices.course.entities;
 
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 
 import java.io.Serializable;
 import java.util.Objects;
 
+//CONVERTENDO EM MODELO RELACIONAL JPA
+@Entity
+//table para mudar o nome da tabela no banco de dados pois USER é um nome especifico usado pelo H2
+@Table(name="tb_user")
 public class User implements Serializable {
 
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
     private String email;
