@@ -1,8 +1,11 @@
 package com.projetowebservices.course.entities;
 
 import jakarta.persistence.*;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 //CONVERTENDO EM MODELO RELACIONAL JPA
@@ -18,6 +21,9 @@ public class User implements Serializable {
     private String email;
     private String phone;
     private String password;
+
+    @OneToMany(mappedBy = "client") //Um para muitos
+    private List<Pedido>pedidos = new ArrayList<>();
 
     public User(){
     }
@@ -68,6 +74,10 @@ public class User implements Serializable {
 
     public void setPhone(String phone) {
         this.phone = phone;
+    }
+
+    public List<Pedido> getPedidos() {
+        return pedidos;
     }
 
     @Override
