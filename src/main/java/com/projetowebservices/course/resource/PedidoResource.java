@@ -28,6 +28,6 @@ public class PedidoResource {
     @GetMapping(value = "/{id}")
     public ResponseEntity<Pedido> findById(@PathVariable Long id){
         Pedido obj = pedidoService.findById(id);
-        return ResponseEntity.ok().body(obj.getClient());
+        return ResponseEntity.ok().body(obj);
     }
 }

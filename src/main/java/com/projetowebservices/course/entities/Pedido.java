@@ -1,5 +1,7 @@
 package com.projetowebservices.course.entities;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.io.Serializable;
@@ -12,7 +14,9 @@ public class Pedido implements Serializable {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @JsonFormat(shape  = JsonFormat.Shape.STRING, pattern = "yyyy-MM-dd'T'HH:mm:ss'Z'",timezone = "GMT")
     private Instant moment;
+    private Integer category;
 
     @ManyToOne // Muitos para um
     @JoinColumn(name = "client_id")
@@ -21,14 +25,25 @@ public class Pedido implements Serializable {
     public Pedido(){
 
     }
-    public Pedido(Long id, Instant moment,User client) {
+    public Pedido(Long id, Instant moment,User client,Category category) {
         this.id = id;
         this.moment = moment;
         this.client = client;
+        setCategory(category);
     }
 
-    public Pedido getClient() {
-        return getClient();
+    public Category getCategory() {
+        return Category.valueOf(category);
+    }
+
+    public void setCategory(Category category) {
+        if(category!=null){
+            this.category = category.getCode();
+        }
+    }
+
+    public User getClient() {
+        return client;
     }
 
     public void setClient(User client) {
