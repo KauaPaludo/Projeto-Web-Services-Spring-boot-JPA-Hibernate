@@ -1,28 +1,58 @@
 package com.projetowebservices.course.entities;
 
-public enum Category {
+import jakarta.persistence.*;
 
-    WAITING_PAYMENT(1),
-    PAID(2),
-    SHIPPED(3),
-    DELIVERED(4),
-    CANCELED(5);
+import java.io.Serial;
+import java.io.Serializable;
+import java.util.Objects;
 
-    private int code;
+@Entity
+@Table(name = "tb_category")
+public class Category implements Serializable {
 
-    private Category(int code){
-        this.code=code;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String name;
+    public Category(){}
+
+    /*
+    @ManyToOne
+    @JoinColumn(name = "product")
+    private Pedido product;
+
+     */
+
+    public Category(Long id, String name) {
+        this.id = id;
+        this.name = name;
     }
-    public int getCode(){
-        return code;
+
+    public Long getId() {
+        return id;
     }
 
-    public static Category valueOf (int code){
-        for (Category value : Category.values()){
-            if(value.getCode() == code){
-                return value;
-            }
-        }
-        throw new IllegalArgumentException("Invalid Category Code");
+    public void setId(Long  id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Category category = (Category) o;
+        return Objects.equals(id, category.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hashCode(id);
     }
 }
