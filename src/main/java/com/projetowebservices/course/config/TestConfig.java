@@ -1,11 +1,9 @@
 package com.projetowebservices.course.config;
 
-import com.projetowebservices.course.entities.Category;
-import com.projetowebservices.course.entities.OrderStatus;
-import com.projetowebservices.course.entities.Pedido;
-import com.projetowebservices.course.entities.User;
+import com.projetowebservices.course.entities.*;
 import com.projetowebservices.course.repositories.CategoryRepository;
 import com.projetowebservices.course.repositories.PedidoRepository;
+import com.projetowebservices.course.repositories.ProductRepository;
 import com.projetowebservices.course.repositories.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
@@ -14,6 +12,7 @@ import org.springframework.context.annotation.Profile;
 
 import java.time.Instant;
 import java.util.Arrays;
+import java.util.HashSet;
 
 @Configuration
 @Profile("test")
@@ -28,6 +27,9 @@ public class TestConfig implements CommandLineRunner {
     @Autowired
     private CategoryRepository categoryRepository;
 
+    @Autowired
+    private ProductRepository productRepository;
+
     @Override
     public void run(String... args) throws Exception {
 
@@ -41,8 +43,12 @@ public class TestConfig implements CommandLineRunner {
         Category c1 = new Category(null,"PC");
         Category c2 = new Category(null,"TECLADO");
 
+        Product pd1 = new Product(null,"Televisão","55 POLEGADAS",1500.00,"WWW.IMAGE.COM");
+
+
         userRepository.saveAll(Arrays.asList(u1,u2));
         pedidoRepository.saveAll(Arrays.asList(p1,p2,p3));
         categoryRepository.saveAll(Arrays.asList(c1,c2));
+        productRepository.saveAll(Arrays.asList(pd1));
     }
 }
