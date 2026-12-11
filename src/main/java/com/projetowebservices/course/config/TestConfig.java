@@ -35,6 +35,7 @@ public class TestConfig implements CommandLineRunner {
 
         User u1 = new User(null, "Maria Brown", "maria@gmail.com", "988888888", "123456");
         User u2 = new User(null, "Alex Green", "alex@gmail.com", "977777777", "123456");
+        userRepository.saveAll(Arrays.asList(u1,u2));
 
         Pedido p1 = new Pedido(null, Instant.parse("2026-10-20T19:53:07Z"),u1, OrderStatus.WAITING_PAYMENT);
         Pedido p2 = new Pedido(null, Instant.parse("2026-10-20T16:53:07Z"),u2, OrderStatus.DELIVERED);
@@ -44,9 +45,11 @@ public class TestConfig implements CommandLineRunner {
         Category c2 = new Category(null,"TECLADO");
 
         Product pd1 = new Product(null,"Televisão","55 POLEGADAS",1500.00,"WWW.IMAGE.COM");
+        productRepository.saveAll(Arrays.asList(pd1));
+
+        pd1.getCategories().add(c1);
 
 
-        userRepository.saveAll(Arrays.asList(u1,u2));
         pedidoRepository.saveAll(Arrays.asList(p1,p2,p3));
         categoryRepository.saveAll(Arrays.asList(c1,c2));
         productRepository.saveAll(Arrays.asList(pd1));
