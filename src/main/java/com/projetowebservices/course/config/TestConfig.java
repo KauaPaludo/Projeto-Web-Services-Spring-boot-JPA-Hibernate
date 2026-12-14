@@ -1,10 +1,8 @@
 package com.projetowebservices.course.config;
 
 import com.projetowebservices.course.entities.*;
-import com.projetowebservices.course.repositories.CategoryRepository;
-import com.projetowebservices.course.repositories.PedidoRepository;
-import com.projetowebservices.course.repositories.ProductRepository;
-import com.projetowebservices.course.repositories.UserRepository;
+import com.projetowebservices.course.repositories.*;
+import org.aspectj.weaver.ast.Or;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Configuration;
@@ -30,6 +28,9 @@ public class TestConfig implements CommandLineRunner {
     @Autowired
     private ProductRepository productRepository;
 
+    @Autowired
+    private OrderItemRepository orderItemRepository;
+
     @Override
     public void run(String... args) throws Exception {
 
@@ -47,11 +48,14 @@ public class TestConfig implements CommandLineRunner {
         Product pd1 = new Product(null,"Televisão","55 POLEGADAS",1500.00,"WWW.IMAGE.COM");
         productRepository.saveAll(Arrays.asList(pd1));
 
+        OrderItem o1 = new OrderItem(p1,pd1, pd1.getPrice(), 2);
+
         pd1.getCategories().add(c1);
 
 
         pedidoRepository.saveAll(Arrays.asList(p1,p2,p3));
         categoryRepository.saveAll(Arrays.asList(c1,c2));
         productRepository.saveAll(Arrays.asList(pd1));
+        orderItemRepository.saveAll(Arrays.asList(o1));
     }
 }
