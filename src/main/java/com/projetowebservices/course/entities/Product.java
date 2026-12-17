@@ -1,6 +1,8 @@
 package com.projetowebservices.course.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
+import org.hibernate.query.Order;
 
 import java.io.Serializable;
 import java.util.HashSet;
@@ -23,6 +25,9 @@ public class Product implements Serializable {
     @JoinTable(name = "tb_product_category",joinColumns = @JoinColumn(name = "product_id"),inverseJoinColumns = @JoinColumn(name = "category_id"))
     private Set<Category> categories = new HashSet<>();
 
+    @OneToMany(mappedBy = "id.product")
+    private Set<OrderItem> orderItems =new HashSet<>();
+
     public Product(){}
 
     public Product(Long id,String name,String description,Double price,String imgUrl) {
@@ -31,6 +36,15 @@ public class Product implements Serializable {
         this.imgUrl = imgUrl;
         this.name = name;
         this.price = price;
+    }
+
+    @JsonIgnore
+    public Set<Pedido> getOrders(){
+        Set<Pedido> set = new HashSet<>();
+        for(OrderItem x : orderItems){
+            set.add(x.getOrder());
+        }
+        return set;
     }
 
     public String getDescription() {
