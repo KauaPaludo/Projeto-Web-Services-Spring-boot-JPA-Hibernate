@@ -52,6 +52,9 @@ public class TestConfig implements CommandLineRunner {
 
         pd1.getCategories().add(c1);
 
+        Payment payment1 = new Payment(null,Instant.parse("2026-10-20T19:53:07Z"),p1);
+        p1.setPayment(payment1);
+
 
         pedidoRepository.saveAll(Arrays.asList(p1,p2,p3));
         categoryRepository.saveAll(Arrays.asList(c1,c2));
