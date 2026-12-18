@@ -56,6 +56,13 @@ public class Pedido implements Serializable {
             this.orderStatus = orderStatus.getCode();
         }
     }
+    public Double getTotal(){
+        double sum = 0;
+        for(OrderItem x : items){
+            sum+=x.getSubTotal();
+        }
+        return sum;
+    }
 
     public User getClient() {
         return client;
